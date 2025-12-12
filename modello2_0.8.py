@@ -1,13 +1,13 @@
 import pandas as pd
 from catboost import CatBoostClassifier
 
-# === Parametri ===
-input_file = "/mnt/mmlab_shared/FlorindaP/virtual_screening/merged.csv"    #lo chiamo cosi' e poi basta dare input_file invece del percorso         
-output_file = "/mnt/mmlab_shared/FlorindaP/virtual_screening/10M_predicted_0.8_2.csv"       
+# === Parameters ===
+input_file = "" # The input file should be the merged csv of all the part_* file of either the 5 Million dataset or the 55k dataset        
+output_file = ""  # INSERT PATH TO OUTPUT FILE       
 model_file = "model2.cbm"                      
 chunksize = 10000                            
 first_chunk = True                           
-threshold = 0.8 #invece di quella di default a 0.5
+threshold = 0.8 # Default would be 0.5
 
 model = CatBoostClassifier() 
 model.load_model(model_file)
@@ -27,12 +27,12 @@ for chunk in df:
     chunk['predicted_label'] = (proba >= threshold).astype(int)
 
     
-    # chunk['predicted_proba'] = model.predict_proba(X)[:, 1] #se voglio salvare anche le probabilita'
+    # chunk['predicted_proba'] = model.predict_proba(X)[:, 1] # If also the probabilities are needed
 
    
     chunk.to_csv(output_file, mode='a', index=False, header=first_chunk)
     first_chunk = False
 
 
-print(f"File con predizioni: {output_file}")
+print(f"Output file saved to: {output_file}")
 
